@@ -222,6 +222,12 @@
       va: `Ferramentes lliures per a preparar materials, documents, apunts i enllaços des del navegador.`,
       es: `Herramientas libres para preparar materiales, documentos, apuntes y enlaces desde el navegador.`
     },
+    'home.teachers.rebost.title': { ca: `Rebost`, va: `Rebost`, es: `Rebost` },
+    'home.teachers.rebost.desc': {
+      ca: `Biblioteca d'imatges i recursos per reutilitzar en els teus materials i projectes educatius.`,
+      va: `Biblioteca d'imatges i recursos per a reutilitzar en els teus materials i projectes educatius.`,
+      es: `Biblioteca de imágenes y recursos para reutilizar en tus materiales y proyectos educativos.`
+    },
     'home.teachers.edimarkdown.title': { ca: `EdiMarkdown`, es: `EdiMarkdown` },
     'home.teachers.edimarkdown.desc': {
       ca: `Editor Markdown amb vista visual, fórmules LaTeX i cites; exporta a DOCX, ODT, EPUB, HTML i PDF. Funciona en local al navegador. De Juan José de Haro.`,
