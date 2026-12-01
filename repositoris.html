@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ca-ES-valencia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f5f9">
+  <title>Repositori de paquets — EduTicTac</title>
+  <meta name="description" content="Configura el repositori APT signat d’EduTicTac i instal·la aplicacions per a Linux.">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/tailwind.css">
+  <link rel="stylesheet" href="styles/dark-mode.css">
+  <link rel="stylesheet" href="styles/edutictac-footer.css">
+  <script src="scripts/theme-preference.js"></script>
+  <script src="https://commons.edutictac.es/assets/account-widget.js" defer onerror="document.documentElement.classList.add('account-fallback')"></script>
+  <style>
+    .repo-code { background:#0f172a; color:#f8fafc; border-radius:.75rem; padding:1rem; overflow-x:auto; white-space:pre; line-height:1.55; font-size:.875rem }
+    .repo-command { overflow-x:auto; overflow-wrap:normal; }
+    .repo-copy { padding:.45rem .8rem; border:1px solid #94a3b8; border-radius:.5rem; font-weight:600; }
+    .repo-copy:focus-visible { outline:3px solid #2563eb; outline-offset:3px }
+    .repo-copy:hover { background:#dbeafe; color:#172554 }
+    .repo-label { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; margin-top:1rem; margin-bottom:.5rem }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans text-slate-800">
+<div class="max-w-5xl mx-auto px-4 py-10 flex flex-col gap-6">
+  <header class="bg-white rounded-2xl shadow-sm p-8 flex flex-col items-center gap-3 text-center">
+    <div class="site-fallback">
+      <a class="fallback-home" href="index.html" aria-label="Inici d’EduTicTac">⌂</a>
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" data-lang="ca" aria-label="Català">CA</button><button type="button" data-lang="va" aria-label="Valencià">VA</button><button type="button" data-lang="es" aria-label="Castellano">ES</button>
+      </div>
+      <button type="button" class="fallback-theme" data-theme-cycle aria-label="Tema">◐</button>
+    </div>
+    <edutictac-account class="site-account" data-base="https://commons.edutictac.es"></edutictac-account>
+    <img src="logo.png" alt="EduTicTac" class="max-w-xs w-full h-auto">
+    <p class="text-blue-600 font-display font-semibold uppercase tracking-wide text-xs" data-r="eyebrow">Programari lliure per a l’aula</p>
+    <h1 class="font-display text-3xl font-bold text-blue-600 tracking-tight" data-r="title">Repositori de paquets EduTicTac</h1>
+    <p class="text-slate-500 text-sm leading-relaxed max-w-2xl" data-r="intro">Instal·la aplicacions en Linux i rep les actualitzacions des d’un repositori APT signat.</p>
+    <a href="#configuracio" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl px-5 py-3 shadow-sm transition" data-r="start">Comença la configuració</a>
+  </header>
+
+  <main class="flex flex-col gap-6">
+    <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8" aria-labelledby="available-title">
+      <h2 id="available-title" class="font-display text-2xl font-bold text-slate-900 mb-3" data-r="available">Què pots instal·lar?</h2>
+      <p class="text-slate-600 leading-relaxed" data-r="architecture">Paquets per a ordinadors de 64 bits amd64. La compatibilitat depén de l’aplicació i de la distribució.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+        <article class="border border-slate-200 rounded-xl p-4 bg-slate-50"><h3 class="font-display text-lg font-semibold text-slate-900 mb-1">EduTicTac Commons</h3><p class="text-sm text-slate-600 leading-relaxed" data-r="commonsDesc">Servidor per a crear aules i utilitzar aplicacions educatives al centre. És una versió beta i necessita preparació específica.</p><p class="mt-3"><code>edutictac-commons</code> · <a class="text-blue-600 hover:underline" href="instala-commons.html" data-r="guide">Guia d’instal·lació</a></p></article>
+        <article class="border border-slate-200 rounded-xl p-4 bg-slate-50"><h3 class="font-display text-lg font-semibold text-slate-900 mb-1">EduTicTac Link</h3><p class="text-sm text-slate-600 leading-relaxed" data-r="linkDesc">Connecta el micro:bit amb Scratch i Blocs en Linux; també funciona amb Firefox.</p><p class="mt-3"><code>edutictac-link</code> · <a class="text-blue-600 hover:underline" href="edutictac-link.html" data-r="more">Més informació</a></p></article>
+        <article class="border border-slate-200 rounded-xl p-4 bg-slate-50"><h3 class="font-display text-lg font-semibold text-slate-900 mb-1">ZowiDesktop</h3><p class="text-sm text-slate-600 leading-relaxed" data-r="zowiDesc">Aplicació d’Eduardo Millán per a treballar amb el robot Zowi. Tria el canal segons la versió d’Ubuntu.</p><p class="mt-3"><code>zowi-desktop</code> · <a class="text-blue-600 hover:underline" href="https://github.com/eduardomillan/ZowiDesktop" data-r="project">Projecte original</a></p></article>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mt-4" data-r="dependencies">APT també instal·la dependències automàticament: age per a Commons i un paquet de compatibilitat Qt per a ZowiDesktop no són aplicacions independents.</p>
+      <p class="text-sm text-slate-600 leading-relaxed mt-3"><span data-r="educast">EduCast està en fase alfa i es distribuïx com a descàrrega directa, encara no per APT.</span> <a class="text-blue-600 hover:underline" href="https://packages.edutictac.es/downloads/educast/educast_0.1.0.alpha2_all.deb" data-r="download">Descarrega el DEB d’EduCast</a>.</p>
+    </section>
+
+    <section id="configuracio" class="bg-white rounded-2xl shadow-sm p-6 sm:p-8" aria-labelledby="setup-title">
+      <h2 id="setup-title" class="font-display text-2xl font-bold text-slate-900 mb-3" data-r="setup">1. Configura el repositori</h2>
+      <p class="text-slate-600 leading-relaxed" data-r="setupIntro">Obri una terminal en l’equip on vols instal·lar els programes. Necessites connexió a Internet i permís d’administració. Si ja tens el repositori EduTicTac configurat, no cal repetir este pas.</p>
+      <p class="text-sm text-slate-600 mt-3" data-r="prereq">Si falten curl o gpg, instal·la’ls primer amb esta orde:</p>
+      <div class="repo-label"><span data-r="prereqLabel">Ferramentes necessàries</span><button class="repo-copy" type="button" data-copy="prereq" data-r="copy">Copia</button></div>
+      <pre class="repo-code"><code id="prereq">sudo apt update &amp;&amp; sudo apt install curl gnupg</code></pre>
+      <p class="text-sm text-slate-600 leading-relaxed mt-4"><span data-r="keyExplain">Descarrega la clau pública binària i afig el canal stable. Copia i executa les ordes completes:</span> <a href="https://packages.edutictac.es/edutictac-archive-keyring.gpg" class="text-blue-600 hover:underline" data-r="publicKey">Clau pública del repositori</a>.</p>
+      <div class="repo-label"><span data-r="setupLabel">Configuració del repositori</span><button class="repo-copy" type="button" data-copy="setup-command" data-r="copy">Copia</button></div>
+      <pre class="repo-code"><code id="setup-command">curl -fsSL https://packages.edutictac.es/edutictac-archive-keyring.gpg -o /tmp/edutictac-archive-keyring.gpg &amp;&amp; \
+  sudo install -m 0644 /tmp/edutictac-archive-keyring.gpg /usr/share/keyrings/edutictac.gpg &amp;&amp; \
+  echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/edutictac.gpg] https://packages.edutictac.es stable main' | sudo tee /etc/apt/sources.list.d/edutictac.list &gt;/dev/null &amp;&amp; \
+sudo apt update</code></pre>
+      <p class="text-sm text-slate-600 mt-3" data-r="fingerprint">Empremta de la clau: 5032 8229 CEB7 D63B 45A2 192C 85DB A563 A93A 03BB. El repositori està signat; APT verifica la firma dels índexs.</p>
+      <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mt-5"><h3 class="font-display font-semibold text-slate-900" data-r="nobleTitle">Ubuntu 24.04 (Noble): pas addicional per a ZowiDesktop</h3><p class="text-sm text-slate-600 leading-relaxed mt-2" data-r="nobleText">Només en Ubuntu 24.04 o derivats de Noble, afig també este canal. No l’actives en LliureX 23 ni Ubuntu 22.04: rebries un paquet incompatible.</p>
+        <div class="repo-label"><span data-r="nobleLabel">Canal Noble</span><button class="repo-copy" type="button" data-copy="noble-command" data-r="copy">Copia</button></div>
+        <pre class="repo-code"><code id="noble-command">echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/edutictac.gpg] https://packages.edutictac.es zowi-noble main' | sudo tee /etc/apt/sources.list.d/edutictac-zowi-noble.list &gt;/dev/null &amp;&amp; \
+sudo apt update</code></pre>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8" aria-labelledby="install-title">
+      <h2 id="install-title" class="font-display text-2xl font-bold text-slate-900 mb-3" data-r="install">2. Instal·la l’aplicació que necessites</h2>
+      <p class="text-slate-600 leading-relaxed" data-r="choose">Executa només l’orde de l’aplicació que vols instal·lar. Per a Commons, consulta primer la guia i els requisits del servidor.</p>
+      <div class="repo-label"><span>EduTicTac Commons</span><button class="repo-copy" type="button" data-copy="install-commons" data-r="copy">Copia</button></div><pre class="repo-code"><code id="install-commons">sudo apt install edutictac-commons</code></pre>
+      <div class="repo-label"><span>EduTicTac Link</span><button class="repo-copy" type="button" data-copy="install-link" data-r="copy">Copia</button></div><pre class="repo-code"><code id="install-link">sudo apt install edutictac-link</code></pre>
+      <div class="repo-label"><span>ZowiDesktop</span><button class="repo-copy" type="button" data-copy="install-zowi" data-r="copy">Copia</button></div><pre class="repo-code"><code id="install-zowi">sudo apt install zowi-desktop</code></pre>
+      <p class="text-sm text-slate-600 leading-relaxed mt-4" data-r="zowiTest">Els paquets de ZowiDesktop s’han instal·lat en proves d’Ubuntu 22.04 i 24.04; la prova de l’aplicació amb el robot i en LliureX real està pendent.</p>
+    </section>
+    <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8" aria-labelledby="updates-title">
+      <h2 id="updates-title" class="font-display text-2xl font-bold text-slate-900 mb-3" data-r="updates">Actualitzacions i versions preliminars</h2>
+      <p class="text-slate-600 leading-relaxed" data-r="updatesText">Les versions noves arriben amb les actualitzacions habituals d’APT. El paquet estable de ZowiDesktop se sincronitza diàriament amb les publicacions originals; les versions preliminars tenen canals separats i no s’instal·len per defecte.</p>
+      <div class="repo-label"><span data-r="updateLabel">Actualitza la llista i els paquets instal·lats</span><button class="repo-copy" type="button" data-copy="update-command" data-r="copy">Copia</button></div><pre class="repo-code"><code id="update-command">sudo apt update &amp;&amp; sudo apt upgrade</code></pre>
+      <p class="text-sm text-slate-600 leading-relaxed mt-4"><a class="text-blue-600 hover:underline" href="https://packages.edutictac.es/downloads/zowidesktop/index.html" data-r="zowiDownloads">Consulta totes les descàrregues de ZowiDesktop</a> · <a class="text-blue-600 hover:underline" href="https://git.edutictac.es/Edutictac/edutictac-packages" data-r="source">Codi i documentació del repositori</a></p>
+    </section>
+  </main>
+  <footer class="ett-footer"><p class="ett-footer__id"><span class="ett-footer__brand">EduTicTac</span><span aria-hidden="true">·</span><span class="ett-footer__service" data-r="footer">Paquets</span></p><div class="ett-footer__links"><a href="index.html" data-i18n="footer.home">Inici</a><a href="privacitat.html" data-i18n="footer.privacy">Privacitat</a><a href="galetes.html" data-i18n="footer.cookies">Galetes</a><a href="termes.html" data-i18n="footer.terms">Termes</a><a href="https://git.edutictac.es/Edutictac/edutictac.es" data-i18n="footer.source">Codi font</a></div></footer>
+</div>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/repositoris.js"></script>
+</body>
+</html>

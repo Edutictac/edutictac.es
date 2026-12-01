@@ -5,6 +5,7 @@ Portal web estàtic de la **Comunitat EduTicTac** ([edutictac.es](https://edutic
 ## Estructura
 
 - `index.html` — pàgina principal del portal.
+- `repositoris.html` — configuració del repositori APT signat, paquets i canals per a Jammy i Noble.
 - `commons.html` — guia del professorat: què és EduTicTac Commons i com fer-lo servir.
 - `privacitat.html` — política de privacitat.
 - `galetes.html` — política de galetes i emmagatzematge.
