@@ -23,7 +23,8 @@ test('idiomes, còpia i instruccions de sistemes', async ({ page }) => {
   await expect(page.locator('[data-r="nobleText"]')).toContainText('No l’actives en LliureX 23');
   await page.locator('[data-lang="es"]').click();
   await expect(page.locator('h1')).toHaveText('Repositorio de paquetes EduTicTac');
-  await expect(page.locator('[data-r="educast"]')).toContainText('todavía no mediante APT');
+  await expect(page.locator('[data-r="educast"]')).toContainText('redes de confianza');
+  await expect(page.locator('#install-educast')).toHaveText('sudo apt install educast');
   await expect(page.locator('#setup-command')).toContainText('stable main');
   await expect(page.locator('#noble-command')).toContainText('zowi-noble main');
   await expect(page.locator('#install-zowi')).toHaveText('sudo apt install zowi-desktop');
