@@ -249,6 +249,12 @@
       va: `Extrau els noms d'un llistat PDF i copia'ls en una columna d'Excel. Els noms no ixen del navegador.`,
       es: `Extrae los nombres de un listado PDF y cópialos en una columna de Excel. Los nombres no salen del navegador.`
     },
+    'home.teachers.qrLocal.title': { ca: `QR Local`, es: `QR Local` },
+    'home.teachers.qrLocal.desc': {
+      ca: `Crea codis QR per a enllaços, textos i xarxes wifi al navegador. Sense compte; descàrrega en PNG o SVG.`,
+      va: `Crea codis QR per a enllaços, textos i xarxes wifi al navegador. Sense compte; descàrrega en PNG o SVG.`,
+      es: `Crea códigos QR para enlaces, textos y redes wifi en el navegador. Sin cuenta; descarga en PNG o SVG.`
+    },
     'home.teachers.breu.title': {
       ca: `Breu, escurçador d'enllaços`,
       va: `Breu, escurçador d'enllaços`,
