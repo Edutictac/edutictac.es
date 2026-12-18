@@ -423,6 +423,11 @@
       va: `Programa un robot LEGO SPIKE Prime en el navegador i prova'l sense el kit.`,
       es: `Programa un robot LEGO SPIKE Prime en el navegador y pruébalo sin el kit.`
     },
+    'home.pc.roboticadocents.title': { ca: `Robòtica200`, es: `Robòtica200` },
+    'home.pc.roboticadocents.desc': {
+      ca: `Recursos oberts de robòtica educativa i pensament computacional per a docents: activitats, fitxes imprimibles i simuladors.`,
+      es: `Recursos abiertos de robótica educativa y pensamiento computacional para docentes: actividades, fichas imprimibles y simuladores.`
+    },
     'home.pc.link.title': { ca: `EduTicTac Link`, es: `EduTicTac Link` },
     'home.pc.link.desc': {
       ca: `Connecta el micro:bit amb Blocs i Scratch des de Linux, sense Scratch Link de Windows/macOS.`,
