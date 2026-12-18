@@ -367,9 +367,9 @@
       es: `Si utilizáis los servicios, podéis hacer vuestra aportación económica a la caja solidaria.`
     },
     'home.support.note': {
-      ca: `Les aportacions es fan a l'Aixeta, una plataforma de micromecenatge. Cal crear-hi un compte gratuït: és un minut.`,
-      va: `Les aportacions es fan a l'Aixeta, una plataforma de micromecenatge. Cal crear-hi un compte gratuït: és un minut.`,
-      es: `Las aportaciones se hacen en Aixeta, una plataforma de micromecenazgo. Hay que crear una cuenta gratuita: es un minuto.`
+      ca: `Les aportacions es fan a l'Aixeta, una plataforma de micromecenatge. Cal crear-hi un compte gratuït (és un minut) i es paga amb targeta, puntualment o cada mes.`,
+      va: `Les aportacions es fan a l'Aixeta, una plataforma de micromecenatge. Cal crear-hi un compte gratuït (és un minut) i es paga amb targeta, puntualment o cada mes.`,
+      es: `Las aportaciones se hacen en Aixeta, una plataforma de micromecenazgo. Hay que crear una cuenta gratuita (es un minuto) y se paga con tarjeta, de forma puntual o mensual.`
     },
     'home.support.button': { ca: `Vull col·laborar`, va: `Vull col·laborar`, es: `Quiero colaborar` },
     'home.pc.eyebrow': { ca: `Programació i robòtica`, es: `Programación y robótica` },
