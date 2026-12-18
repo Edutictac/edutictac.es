@@ -152,6 +152,17 @@ test.describe('sense Commons', () => {
     await expect(card.locator('p')).toContainText('código QR');
   });
 
+  test('portada: la targeta de vídeos enllaça la instància PeerTube i es traduïx', async ({ page }) => {
+    await commons(page, 'down');
+    await page.goto('/index.html');
+    const card = page.locator('a[href="https://videos.edutictac.es/"]');
+    await expect(card).toBeVisible();
+    await expect(card.locator('h3')).toHaveText('EduTicTac Vídeos');
+    await expect(card.locator('p')).toContainText('sense compte');
+    await page.locator('.lang-switch [data-lang="es"]').click();
+    await expect(card.locator('p')).toContainText('sin cuenta');
+  });
+
   test('Breu: la guia explica els passos i enllaça amb l’aplicació', async ({ page }) => {
     await commons(page, 'down');
     await page.goto('/eines/breu/index.html');
@@ -265,4 +276,12 @@ test('la còpia local del CSS del peu coincidix amb el de Commons', async () => 
   const canonical = path.join(ASSETS, 'edutictac-footer.css');
   test.skip(!fs.existsSync(canonical), 'Sense checkout de Commons: no es pot comparar el CSS del peu');
   expect(fs.readFileSync(path.join(__dirname, '..', 'styles', 'edutictac-footer.css'))).toEqual(fs.readFileSync(canonical));
+});
+
+test('la portada enllaça Play als accessos principals i ja no Wikimanuals', async ({ page }) => {
+  await commons(page, 'down');
+  await page.goto('/index.html');
+  const nav = page.locator('nav[data-i18n-aria-label="home.nav.label"]');
+  await expect(nav.getByRole('link', { name: 'Play', exact: true })).toHaveAttribute('href', 'https://edutictac.es/play/');
+  await expect(nav.getByRole('link', { name: 'Wikimanuals', exact: true })).toHaveCount(0);
 });

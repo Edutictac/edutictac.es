@@ -108,7 +108,7 @@
     },
     'home.nav.resources': { ca: `Banc de recursos`, es: `Banco de recursos` },
     'home.nav.blogs': { ca: `Blogs`, es: `Blogs` },
-    'home.nav.wikimanuals': { ca: `Wikimanuals`, es: `Wikimanuals` },
+    'home.nav.play': { ca: `Play`, va: `Play`, es: `Play` },
     'home.nav.eduhoot': { ca: `EduHoot`, es: `EduHoot` },
     'home.nav.blockly': { ca: `Blockly Games`, es: `Blockly Games` },
     'home.nav.llibres': { ca: `Llibres`, es: `Llibres` },
@@ -188,6 +188,12 @@
       ca: `Joc de preguntes tipus concurs per crear activitats ràpides i participatives.`,
       va: `Joc de preguntes tipus concurs per a crear activitats ràpides i participatives.`,
       es: `Juego de preguntas tipo concurso para crear actividades rápidas y participativas.`
+    },
+    'home.apps.oyla.title': { ca: `Oyla`, va: `Oyla`, es: `Oyla` },
+    'home.apps.oyla.desc': {
+      ca: `Enquestes, núvols de paraules i preguntes en directe. Participa amb un codi o un QR, sense compte.`,
+      va: `Enquestes, núvols de paraules i preguntes en directe. Participa amb un codi o un QR, sense compte.`,
+      es: `Encuestas, nubes de palabras y preguntas en directo. Participa con un código o un QR, sin cuenta.`
     },
     'home.apps.prompt.title': { ca: `EduTicTac Prompt`, es: `EduTicTac Prompt` },
     'home.apps.prompt.desc': {
@@ -342,6 +348,19 @@
     'pdfRoster.csv': { ca: `Descarregar CSV`, es: `Descargar CSV` },
     'pdfRoster.clear': { ca: `Esborrar llista`, es: `Borrar lista` },
     'pdfRoster.service': { ca: `PDF a llista d'alumnat`, es: `PDF a lista de alumnado` },
+    'home.videos.eyebrow': { ca: `Formació`, va: `Formació`, es: `Formación` },
+    'home.videos.title': { ca: `Formació en vídeo`, va: `Formació en vídeo`, es: `Formación en vídeo` },
+    'home.videos.text': {
+      ca: `Gravacions de sessions de formació docent sobre Microsoft 365, intel·ligència artificial i competències digitals, allotjades en una instància pròpia de PeerTube.`,
+      va: `Gravacions de sessions de formació docent sobre Microsoft 365, intel·ligència artificial i competències digitals, allotjades en una instància pròpia de PeerTube.`,
+      es: `Grabaciones de sesiones de formación docente sobre Microsoft 365, inteligencia artificial y competencias digitales, alojadas en una instancia propia de PeerTube.`
+    },
+    'home.videos.card.title': { ca: `EduTicTac Vídeos`, va: `EduTicTac Vídeos`, es: `EduTicTac Vídeos` },
+    'home.videos.card.desc': {
+      ca: `Sessions de formació gravades sobre Microsoft 365, IA educativa i Aules. Es poden veure sense compte i sense publicitat.`,
+      va: `Sessions de formació gravades sobre Microsoft 365, IA educativa i Aules. Es poden veure sense compte i sense publicitat.`,
+      es: `Sesiones de formación grabadas sobre Microsoft 365, IA educativa y Aules. Se pueden ver sin cuenta y sin publicidad.`
+    },
     'home.support.eyebrow': { ca: `Col·labora`, va: `Col·labora`, es: `Colabora` },
     'home.support.title': { ca: `Caixa solidària`, va: `Caixa solidària`, es: `Caja solidaria` },
     'home.support.text1': {

@@ -6,6 +6,8 @@ Portal web estàtic de la **Comunitat EduTicTac** ([edutictac.es](https://edutic
 
 - `index.html` — pàgina principal del portal.
 - `repositoris.html` — configuració del repositori APT signat, paquets i canals per a Jammy i Noble.
+- Oyla — enquestes i núvols de paraules en directe a [oyla.edutictac.es](https://oyla.edutictac.es/), enllaçat des d'«Aplicacions educatives», amb descripció en català, valencià i castellà.
+- Vídeos — sessions de formació gravades a [videos.edutictac.es](https://videos.edutictac.es/), enllaçades des de la targeta «EduTicTac Vídeos» de la portada.
 - `commons.html` — guia del professorat: què és EduTicTac Commons i com fer-lo servir.
 - `privacitat.html` — política de privacitat.
 - `galetes.html` — política de galetes i emmagatzematge.
