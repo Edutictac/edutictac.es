@@ -342,6 +342,19 @@
     'pdfRoster.csv': { ca: `Descarregar CSV`, es: `Descargar CSV` },
     'pdfRoster.clear': { ca: `Esborrar llista`, es: `Borrar lista` },
     'pdfRoster.service': { ca: `PDF a llista d'alumnat`, es: `PDF a lista de alumnado` },
+    'home.support.eyebrow': { ca: `Col·labora`, va: `Col·labora`, es: `Colabora` },
+    'home.support.title': { ca: `Caixa solidària`, va: `Caixa solidària`, es: `Caja solidaria` },
+    'home.support.text1': {
+      ca: `EduTicTac és possible gràcies a les aportacions voluntàries de les persones que en fan ús.`,
+      va: `EduTicTac és possible gràcies a les aportacions voluntàries de les persones que en fan ús.`,
+      es: `EduTicTac es posible gracias a las aportaciones voluntarias de las personas que lo utilizan.`
+    },
+    'home.support.text2': {
+      ca: `Si feu servir els serveis, podeu fer la vostra aportació econòmica a la caixa solidària.`,
+      va: `Si feu servir els serveis, podeu fer la vostra aportació econòmica a la caixa solidària.`,
+      es: `Si utilizáis los servicios, podéis hacer vuestra aportación económica a la caja solidaria.`
+    },
+    'home.support.button': { ca: `Vull col·laborar`, va: `Vull col·laborar`, es: `Quiero colaborar` },
     'home.pc.eyebrow': { ca: `Programació i robòtica`, es: `Programación y robótica` },
     'home.pc.title': { ca: `Pensament computacional i robòtica`, es: `Pensamiento computacional y robótica` },
     'home.pc.text': {
