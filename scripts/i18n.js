@@ -348,13 +348,6 @@
     'pdfRoster.csv': { ca: `Descarregar CSV`, es: `Descargar CSV` },
     'pdfRoster.clear': { ca: `Esborrar llista`, es: `Borrar lista` },
     'pdfRoster.service': { ca: `PDF a llista d'alumnat`, es: `PDF a lista de alumnado` },
-    'home.videos.eyebrow': { ca: `Formació`, va: `Formació`, es: `Formación` },
-    'home.videos.title': { ca: `Formació en vídeo`, va: `Formació en vídeo`, es: `Formación en vídeo` },
-    'home.videos.text': {
-      ca: `Gravacions de sessions de formació docent sobre Microsoft 365, intel·ligència artificial i competències digitals, allotjades en una instància pròpia de PeerTube.`,
-      va: `Gravacions de sessions de formació docent sobre Microsoft 365, intel·ligència artificial i competències digitals, allotjades en una instància pròpia de PeerTube.`,
-      es: `Grabaciones de sesiones de formación docente sobre Microsoft 365, inteligencia artificial y competencias digitales, alojadas en una instancia propia de PeerTube.`
-    },
     'home.videos.card.title': { ca: `EduTicTac Vídeos`, va: `EduTicTac Vídeos`, es: `EduTicTac Vídeos` },
     'home.videos.card.desc': {
       ca: `Sessions de formació gravades sobre Microsoft 365, IA educativa i Aules. Es poden veure sense compte i sense publicitat.`,
