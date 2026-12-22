@@ -26,6 +26,8 @@ Portal web estàtic de la **Comunitat EduTicTac** ([edutictac.es](https://edutic
 - `deploy.sh` — desplegament per rsync al servidor (no versionat, vegeu `.gitignore`).
 - `tailwind.config.js` — configuració de Tailwind (contingut: `index.html`, `commons.html`, `privacitat.html`).
 - `LICENSE` — MIT.
+- `robots.txt` i `sitemap.xml` — rastreig per als cercadors. El `sitemap.xml` llista les pàgines estàtiques indexables; `robots.txt` hi apunta i també als sitemaps dels blogs WordPress. En afegir o retirar una pàgina, actualitzeu el sitemap.
+- SEO de cada pàgina: el bloc `<!-- SEO: ... -->` del `<head>` porta canonical, icona i etiquetes Open Graph/Twitter. Les pàgines de redirecció (`correu-classic.html`, `herramientas/`, `eines/pdf-a-llista-alumnat/es/`) porten `noindex` i canonical cap al destí.
 
 ## Desenvolupament
 

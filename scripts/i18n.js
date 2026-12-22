@@ -81,11 +81,11 @@
     "install.manual.copies": {"ca": "Les còpies del servidor no inclouen els projectes guardats només al navegador. Descarrega també els llibres i projectes que vulguis conservar, i guarda una còpia del servidor fora de l’equip.", "es": "Las copias del servidor no incluyen los proyectos guardados solo en el navegador. Descarga también los libros y proyectos que quieras conservar, y guarda una copia del servidor fuera del equipo.", "va": "Les còpies del servidor no inclouen els projectes guardats només al navegador. Descarrega també els llibres i projectes que vullgues conservar, i guarda una còpia del servidor fora de l’equip."},
 
     /* ---------- Portada ---------- */
-    'home.docTitle': { ca: `Comunitat EduTicTac`, es: `Comunidad EduTicTac` },
+    'home.docTitle': { ca: `Comunitat EduTicTac · Serveis i eines lliures per al professorat`, es: `Comunidad EduTicTac · Servicios y herramientas libres para el profesorado` },
     'home.metaDescription': {
-      ca: `EduTicTac - Una comunitat per compartir, un espai per desenvolupar, un lloc per aprendre`,
-      va: `EduTicTac - Una comunitat per a compartir, un espai per a desenvolupar, un lloc per a aprendre`,
-      es: `EduTicTac - Una comunidad para compartir, un espacio para desarrollar, un lugar para aprender`
+      ca: `Serveis lliures per als centres educatius (Commons, EduHoot, Oyla, blogs, recursos i vídeos), eines per al professorat i robòtica, amb programari lliure i respecte per la privacitat.`,
+      va: `Serveis lliures per als centres educatius (Commons, EduHoot, Oyla, blogs, recursos i vídeos), ferramentes per al professorat i robòtica, amb programari lliure i respecte per la privacitat.`,
+      es: `Servicios libres para los centros educativos (Commons, EduHoot, Oyla, blogs, recursos y vídeos), herramientas para el profesorado y robótica, con software libre y respeto por la privacidad.`
     },
     'home.nav.label': { ca: `Serveis EduTicTac`, es: `Servicios EduTicTac` },
     'home.h1': { ca: `Comunitat EduTicTac`, es: `Comunidad EduTicTac` },

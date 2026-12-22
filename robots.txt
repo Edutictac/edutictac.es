@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edutictac.es/sitemap.xml
+Sitemap: https://edutictac.es/blog/?sitemap=index
+Sitemap: https://edutictac.es/blog/sasogu/wp-sitemap.xml
