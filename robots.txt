@@ -6,6 +6,7 @@ Allow: /
 # edició) són infinites, porten noindex i gastaven el pressupost de rastreig.
 Allow: /wikimanuals/lib/
 Allow: /wikimanuals/_media/
+Allow: /wikimanuals/doku.php?do=sitemap
 Disallow: /wikimanuals/*?
 Disallow: /wikimanuals/doku.php
 
@@ -23,3 +24,6 @@ Sitemap: https://edutictac.es/blog/edumillan3t/wp-sitemap.xml
 Sitemap: https://edutictac.es/blog/comunitatlliurex/wp-sitemap.xml
 Sitemap: https://edutictac.es/blog/chverma/wp-sitemap.xml
 Sitemap: https://edutictac.es/blog/francescjuan/wp-sitemap.xml
+
+# WikiManuals
+Sitemap: https://edutictac.es/wikimanuals/doku.php?do=sitemap
