@@ -1,6 +1,25 @@
 User-agent: *
 Allow: /
 
+# WikiManuals (DokuWiki): les pàgines de contingut no porten paràmetres.
+# Les variants amb ?do=, ?image=, ?rev=, ?idx=… (gestor de mitjans, historial,
+# edició) són infinites, porten noindex i gastaven el pressupost de rastreig.
+Allow: /wikimanuals/lib/
+Allow: /wikimanuals/_media/
+Disallow: /wikimanuals/*?
+Disallow: /wikimanuals/doku.php
+
+# Pàgines estàtiques
 Sitemap: https://edutictac.es/sitemap.xml
+
+# Blogs WordPress (multisite)
 Sitemap: https://edutictac.es/blog/?sitemap=index
 Sitemap: https://edutictac.es/blog/sasogu/wp-sitemap.xml
+Sitemap: https://edutictac.es/blog/tafol/wp-sitemap.xml
+Sitemap: https://edutictac.es/blog/datunie/wp-sitemap.xml
+Sitemap: https://edutictac.es/blog/cvtic/wp-sitemap.xml
+Sitemap: https://edutictac.es/blog/sanja/wp-sitemap.xml
+Sitemap: https://edutictac.es/blog/edumillan3t/wp-sitemap.xml
+Sitemap: https://edutictac.es/blog/comunitatlliurex/wp-sitemap.xml
+Sitemap: https://edutictac.es/blog/chverma/wp-sitemap.xml
+Sitemap: https://edutictac.es/blog/francescjuan/wp-sitemap.xml
