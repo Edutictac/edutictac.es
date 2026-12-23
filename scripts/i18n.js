@@ -657,8 +657,8 @@
       es: `<strong class="text-slate-900">Software libre.</strong> El código fuente de todas las aplicaciones es público y se puede auditar en <a class="text-blue-600 hover:underline" href="https://git.edutictac.es" target="_blank" rel="noopener">git.edutictac.es</a>.`
     },
     'privacy.principle.ads': {
-      ca: `<strong class="text-slate-900">Sense publicitat ni venda de dades.</strong> No mostrem anuncis ni compartim ni venem dades a cap empresa.`,
-      es: `<strong class="text-slate-900">Sin publicidad ni venta de datos.</strong> No mostramos anuncios ni compartimos ni vendemos datos a ninguna empresa.`
+      ca: `<strong class="text-slate-900">Sense publicitat ni venda de dades.</strong> No mostrem anuncis ni venem dades. Només hi intervenen altres empreses quan cal per a prestar el servei, com s'explica en cada aplicació.`,
+      es: `<strong class="text-slate-900">Sin publicidad ni venta de datos.</strong> No mostramos anuncios ni vendemos datos. Solo intervienen otras empresas cuando hace falta para prestar el servicio, como se explica en cada aplicación.`
     },
     'privacy.principle.minimal': {
       ca: `<strong class="text-slate-900">Dades mínimes.</strong> Cada aplicació només demana el que necessita per funcionar; la majoria no demanen res.`,
@@ -666,9 +666,9 @@
       es: `<strong class="text-slate-900">Datos mínimos.</strong> Cada aplicación solo pide lo que necesita para funcionar; la mayoría no piden nada.`
     },
     'privacy.principle.servers': {
-      ca: `<strong class="text-slate-900">Servidors propis a la Unió Europea.</strong> Les aplicacions i les seves dades s'allotgen en un servidor propi de la comunitat (Contabo, a França). Google només intervé si tries entrar amb el teu compte de Google.`,
-      va: `<strong class="text-slate-900">Servidors propis en la Unió Europea.</strong> Les aplicacions i les seues dades s'allotgen en un servidor propi de la comunitat (Contabo, a França). Google només intervé si tries entrar amb el teu compte de Google.`,
-      es: `<strong class="text-slate-900">Servidores propios en la Unión Europea.</strong> Las aplicaciones y sus datos se alojan en un servidor propio de la comunidad (Contabo, en Francia). Google solo interviene si eliges entrar con tu cuenta de Google.`
+      ca: `<strong class="text-slate-900">Servidors propis a la Unió Europea.</strong> Les aplicacions i les seves dades s'allotgen en un servidor propi de la comunitat (Contabo, a França). Google intervé si entres amb el teu compte de Google o si uses la IA d'EduCrea amb Gemini.`,
+      va: `<strong class="text-slate-900">Servidors propis en la Unió Europea.</strong> Les aplicacions i les seues dades s'allotgen en un servidor propi de la comunitat (Contabo, a França). Google intervé si entres amb el teu compte de Google o si uses la IA d'EduCrea amb Gemini.`,
+      es: `<strong class="text-slate-900">Servidores propios en la Unión Europea.</strong> Las aplicaciones y sus datos se alojan en un servidor propio de la comunidad (Contabo, en Francia). Google interviene si entras con tu cuenta de Google o si usas la IA de EduCrea con Gemini.`
     },
     'privacy.controller.title': {
       ca: `Responsable i contacte`,
@@ -739,6 +739,47 @@
       es: `<strong class="text-slate-900">Datos:</strong> si quieres aparecer en la clasificación, eliges libremente un seudónimo; solo se guarda ese nombre y la puntuación, nunca datos personales. Sin seguimiento, sin publicidad, sin terceros.`
     },
     'privacy.apps.edumusic.license': { ca: `Programari lliure · codi a`, es: `Software libre · código en` },
+    'privacy.apps.educrea.name': { ca: `EduCrea`, es: `EduCrea` },
+    'privacy.apps.educrea.p1': {
+      ca: `Creació de materials educatius amb ajuda de la intel·ligència artificial. Es pot provar com a visitant o entrar amb el compte EduTicTac.`,
+      es: `Creación de materiales educativos con ayuda de la inteligencia artificial. Se puede probar como visitante o entrar con la cuenta EduTicTac.`
+    },
+    'privacy.apps.educrea.data': {
+      ca: `<strong class="text-slate-900">Dades:</strong> el correu del compte, els projectes (encàrrecs, fitxers, fonts, imatges, àudios i versions anteriors), les propostes de la IA i un registre d'ús sense el text dels encàrrecs: data, servei, model, quantitat de text processat i cost. Si demanes participar en la beta, també el nivell o l'especialitat i l'ús previst que ens indiquis. Si guardes una clau pròpia d'IA, es desa xifrada; com a visitant, la clau és temporal.`,
+      va: `<strong class="text-slate-900">Dades:</strong> el correu del compte, els projectes (encàrrecs, fitxers, fonts, imatges, àudios i versions anteriors), les propostes de la IA i un registre d'ús sense el text dels encàrrecs: data, servei, model, quantitat de text processat i cost. Si demanes participar en la beta, també el nivell o l'especialitat i l'ús previst que ens indiques. Si guardes una clau pròpia d'IA, es guarda xifrada; com a visitant, la clau és temporal.`,
+      es: `<strong class="text-slate-900">Datos:</strong> el correo de la cuenta, los proyectos (encargos, archivos, fuentes, imágenes, audios y versiones anteriores), las propuestas de la IA y un registro de uso sin el texto de los encargos: fecha, servicio, modelo, cantidad de texto procesado y coste. Si pides participar en la beta, también el nivel o la especialidad y el uso previsto que nos indiques. Si guardas una clave propia de IA, se almacena cifrada; como visitante, la clave es temporal.`
+    },
+    'privacy.apps.educrea.guest': {
+      ca: `<strong class="text-slate-900">Visitants:</strong> la sessió dura 7 dies. Quan caduca, perds l'accés als projectes, però no s'esborren automàticament del servidor. Esborra'ls abans de sortir si no els vols conservar.`,
+      va: `<strong class="text-slate-900">Visitants:</strong> la sessió dura 7 dies. Quan caduca, perds l'accés als projectes, però no s'esborren automàticament del servidor. Esborra'ls abans d'eixir si no els vols conservar.`,
+      es: `<strong class="text-slate-900">Visitantes:</strong> la sesión dura 7 días. Cuando caduca, pierdes el acceso a los proyectos, pero no se borran automáticamente del servidor. Bórralos antes de salir si no quieres conservarlos.`
+    },
+    'privacy.apps.educrea.ai': {
+      ca: `<strong class="text-slate-900">Intel·ligència artificial:</strong> quan demanes una generació, s'envien al servei d'IA la teva instrucció i el contingut necessari del projecte, com ara els fitxers i les fonts que fas servir. No hi enviem el teu nom ni el teu correu.`,
+      va: `<strong class="text-slate-900">Intel·ligència artificial:</strong> quan demanes una generació, s'envien al servei d'IA la teua instrucció i el contingut necessari del projecte, com ara els fitxers i les fonts que uses. No hi enviem el teu nom ni el teu correu.`,
+      es: `<strong class="text-slate-900">Inteligencia artificial:</strong> cuando pides una generación, se envían al servicio de IA tu instrucción y el contenido necesario del proyecto, como los archivos y las fuentes que usas. No enviamos tu nombre ni tu correo.`
+    },
+    'privacy.apps.educrea.included': {
+      ca: `<strong class="text-slate-900">IA EduCrea (inclosa):</strong> el servei és Google Gemini. Google actua com a encarregat del tractament, no fa servir el contingut per a millorar els seus productes i el registra durant un temps limitat per a detectar usos prohibits. El pot emmagatzemar temporalment en països de fora de la Unió Europea.`,
+      va: `<strong class="text-slate-900">IA EduCrea (inclosa):</strong> el servei és Google Gemini. Google actua com a encarregat del tractament, no usa el contingut per a millorar els seus productes i el registra durant un temps limitat per a detectar usos prohibits. El pot emmagatzemar temporalment en països de fora de la Unió Europea.`,
+      es: `<strong class="text-slate-900">IA EduCrea (incluida):</strong> el servicio es Google Gemini. Google actúa como encargado del tratamiento, no usa el contenido para mejorar sus productos y lo registra durante un tiempo limitado para detectar usos prohibidos. Puede almacenarlo temporalmente en países de fuera de la Unión Europea.`
+    },
+    'privacy.apps.educrea.own': {
+      ca: `<strong class="text-slate-900">Clau pròpia d'IA:</strong> el contingut s'envia al proveïdor que tries (per exemple, Google, OpenAI, Anthropic, OpenRouter o Groq), amb les condicions que hagis acceptat amb ell.`,
+      va: `<strong class="text-slate-900">Clau pròpia d'IA:</strong> el contingut s'envia al proveïdor que tries (per exemple, Google, OpenAI, Anthropic, OpenRouter o Groq), amb les condicions que hages acceptat amb ell.`,
+      es: `<strong class="text-slate-900">Clave propia de IA:</strong> el contenido se envía al proveedor que elijas (por ejemplo, Google, OpenAI, Anthropic, OpenRouter o Groq), con las condiciones que hayas aceptado con él.`
+    },
+    'privacy.apps.educrea.banks': {
+      ca: `<strong class="text-slate-900">Bancs d'imatges i sons:</strong> les cerques les fa el nostre servidor. ARASAAC, Openverse, Wikimedia Commons o The Met reben les paraules que busques, però no qui ets.`,
+      va: `<strong class="text-slate-900">Bancs d'imatges i sons:</strong> les cerques les fa el nostre servidor. ARASAAC, Openverse, Wikimedia Commons o The Met reben les paraules que busques, però no qui eres.`,
+      es: `<strong class="text-slate-900">Bancos de imágenes y sonidos:</strong> las búsquedas las hace nuestro servidor. ARASAAC, Openverse, Wikimedia Commons o The Met reciben las palabras que buscas, pero no quién eres.`
+    },
+    'privacy.apps.educrea.students': {
+      ca: `<strong class="text-slate-900">No hi posis dades de l'alumnat:</strong> ni noms, ni qualificacions, ni diagnòstics, ni fotos, ni treballs identificables, tampoc en els documents que pugis.`,
+      va: `<strong class="text-slate-900">No hi poses dades de l'alumnat:</strong> ni noms, ni qualificacions, ni diagnòstics, ni fotos, ni treballs identificables, tampoc en els documents que puges.`,
+      es: `<strong class="text-slate-900">No incluyas datos del alumnado:</strong> ni nombres, ni calificaciones, ni diagnósticos, ni fotos, ni trabajos identificables, tampoco en los documentos que subas.`
+    },
+    'privacy.apps.educrea.license': { ca: `Programari lliure (AGPL-3.0) · codi a`, es: `Software libre (AGPL-3.0) · código en` },
     'privacy.apps.eduhoot.name': { ca: `EduHoot`, es: `EduHoot` },
     'privacy.apps.eduhoot.p1': {
       ca: `Joc de preguntes tipus concurs. L'alumnat que juga no necessita cap compte: només tria un pseudònim per a aquesta partida, que desapareix en acabar.`,
@@ -784,9 +825,9 @@
       es: `Tus derechos`
     },
     'privacy.rights.basis': {
-      ca: `<strong class="text-slate-900">Per què les tractem.</strong> Les dades dels comptes es tracten amb el teu consentiment, que dones en crear el compte, i només per donar-te accés als serveis. No es cedeixen a ningú ni s'usen per a publicitat.`,
-      va: `<strong class="text-slate-900">Per què les tractem.</strong> Les dades dels comptes es tracten amb el teu consentiment, que dones en crear el compte, i només per a donar-te accés als serveis. No es cedixen a ningú ni s'usen per a publicitat.`,
-      es: `<strong class="text-slate-900">Por qué los tratamos.</strong> Los datos de las cuentas se tratan con tu consentimiento, que das al crear la cuenta, y solo para darte acceso a los servicios. No se ceden a nadie ni se usan para publicidad.`
+      ca: `<strong class="text-slate-900">Per què les tractem.</strong> Les dades dels comptes es tracten amb el teu consentiment, que dones en crear el compte, i només per donar-te accés als serveis. No es venen ni s'usen per a publicitat. Els proveïdors que ens presten servei, com l'allotjament o la IA d'EduCrea, les tracten per encàrrec nostre.`,
+      va: `<strong class="text-slate-900">Per què les tractem.</strong> Les dades dels comptes es tracten amb el teu consentiment, que dones en crear el compte, i només per a donar-te accés als serveis. No es venen ni s'usen per a publicitat. Els proveïdors que ens presten servei, com l'allotjament o la IA d'EduCrea, les tracten per encàrrec nostre.`,
+      es: `<strong class="text-slate-900">Por qué los tratamos.</strong> Los datos de las cuentas se tratan con tu consentimiento, que das al crear la cuenta, y solo para darte acceso a los servicios. No se venden ni se usan para publicidad. Los proveedores que nos prestan servicio, como el alojamiento o la IA de EduCrea, los tratan por encargo nuestro.`
     },
     'privacy.rights.retention': {
       ca: `<strong class="text-slate-900">Quant de temps.</strong> Mentre el compte estigui actiu. Si demanes esborrar-lo, s'eliminen el compte i el contingut associat en un termini màxim de 30 dies.`,
@@ -807,8 +848,8 @@
       es: `La documentación completa del proyecto —incluida la metodología de revisión de privacidad servicio a servicio— es pública en el repositorio <a class="text-blue-600 hover:underline" href="https://git.edutictac.es/Edutictac/edutictac-commons" target="_blank" rel="noopener">edutictac-commons</a>.`
     },
     'privacy.lastReview': {
-      ca: `Última revisió: octubre de 2026 · <a class="hover:underline" href="index.html">Tornar a l'inici</a>`,
-      es: `Última revisión: octubre de 2026 · <a class="hover:underline" href="index.html">Volver al inicio</a>`
+      ca: `Última revisió: desembre de 2026 · <a class="hover:underline" href="index.html">Tornar a l'inici</a>`,
+      es: `Última revisión: diciembre de 2026 · <a class="hover:underline" href="index.html">Volver al inicio</a>`
     },
 
     /* ---------- Galetes ---------- */
