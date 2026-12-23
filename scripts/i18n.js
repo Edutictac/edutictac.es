@@ -840,8 +840,8 @@
       es: `<strong class="text-slate-900">Qué puedes hacer.</strong> Puedes pedir el acceso, la rectificación, la supresión o la portabilidad de tus datos, u oponerte al tratamiento, escribiendo a <a class="text-blue-600 hover:underline" href="mailto:info@sasogu.es">info@sasogu.es</a>. Si no estás de acuerdo con la respuesta, puedes reclamar ante la <a class="text-blue-600 hover:underline" href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.`
     },
     'privacy.rights.minors': {
-      ca: `<strong class="text-slate-900">Menors.</strong> Els comptes són per a professorat i persones majors de 14 anys. L'alumnat pot usar les aplicacions sense compte.`,
-      es: `<strong class="text-slate-900">Menores.</strong> Las cuentas son para profesorado y personas mayores de 14 años. El alumnado puede usar las aplicaciones sin cuenta.`
+      ca: `<strong class="text-slate-900">Menors.</strong> Els comptes són per a professorat i persones majors d'edat. L'alumnat pot usar les aplicacions sense compte.`,
+      es: `<strong class="text-slate-900">Menores.</strong> Las cuentas son para profesorado y personas mayores de edad. El alumnado puede usar las aplicaciones sin cuenta.`
     },
     'privacy.rights.p2': {
       ca: `La documentació completa del projecte —incloent-hi la metodologia de revisió de privacitat servei a servei— és pública al repositori <a class="text-blue-600 hover:underline" href="https://git.edutictac.es/Edutictac/edutictac-commons" target="_blank" rel="noopener">edutictac-commons</a>.`,
