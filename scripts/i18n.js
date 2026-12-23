@@ -629,12 +629,12 @@
 
     /* ---------- Privacitat i termes ---------- */
     'terms.docTitle': {
-      ca: `Termes i condicions d'ús i contractació — Comunitat EduTicTac`,
-      es: `Términos y condiciones de uso y contratación — Comunidad EduTicTac`
+      ca: `Termes i condicions d'ús — Comunitat EduTicTac`,
+      es: `Términos y condiciones de uso — Comunidad EduTicTac`
     },
     'terms.metaDescription': {
-      ca: `Termes i condicions d'ús i contractació de la Comunitat EduTicTac: compte, serveis gratuïts, EduCrea, dades de l'alumnat i responsabilitat.`,
-      es: `Términos y condiciones de uso y contratación de la Comunidad EduTicTac: cuenta, servicios gratuitos, EduCrea, datos del alumnado y responsabilidad.`
+      ca: `Termes i condicions d'ús de la Comunitat EduTicTac: compte, serveis gratuïts, EduCrea, dades de l'alumnat i responsabilitat.`,
+      es: `Términos y condiciones de uso de la Comunidad EduTicTac: cuenta, servicios gratuitos, EduCrea, datos del alumnado y responsabilidad.`
     },
     'privacy.docTitle': {
       ca: `Política de privacitat — Comunitat EduTicTac`,
