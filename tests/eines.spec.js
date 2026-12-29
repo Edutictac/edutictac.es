@@ -113,3 +113,14 @@ test('QR Local descarta el lot anterior si el fitxer nou no es pot llegir', asyn
   await page.locator('#generateBatch').click();
   await expect(page.locator('#batchStatus')).toContainText('Primero abre un CSV o XLSX.');
 });
+
+test('QR Local conserva tots els QR si un nom coincidix amb un sufix automàtic', async ({ page }) => {
+  await isolate(page);
+  await openBatch(page, 'lot.csv', 'Codi,Nom\nA,Fitxa\nB,Fitxa_fila_4\nC,Fitxa');
+  await page.locator('#nameCol').selectOption({ label: 'Nom' });
+  await page.locator('#useSeq').uncheck();
+  const csv = await manifest(page);
+  const names = csv.trim().split('\r\n').slice(1).map(row => row.split(',')[1]);
+  expect(names).toHaveLength(3);
+  expect(new Set(names).size).toBe(3);
+});

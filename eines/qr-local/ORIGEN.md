@@ -10,3 +10,4 @@ Correccions pròpies que cal conservar si s'actualitza la versió (proves en `te
 - `tableFromRows`: numera les columnes amb el mateix nom perquè cada una conserve les seues dades.
 - `parseXLSX` i `tableFromRows`: rebutgen les cel·les fora de la columna XFD i les taules de més de 2 milions de cel·les, que bloquejaven la pestanya.
 - Si es canvia de fitxer, es descarta el lot anterior encara que falle la importació.
+- `batchItems` comprova també els noms generats amb sufix perquè cap fitxer en substituïsca un altre dins del ZIP.
