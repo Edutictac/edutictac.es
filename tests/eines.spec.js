@@ -101,3 +101,15 @@ test('QR Local numera moltes capçaleres iguals sense bloquejar la pestanya', as
   expect(result.last).toBe('Nom (10000)');
   expect(result.ms).toBeLessThan(5000);
 });
+
+test('QR Local descarta el lot anterior si el fitxer nou no es pot llegir', async ({ page }) => {
+  await isolate(page);
+  await openBatch(page, 'primer.csv', 'Nom\nProva A');
+  await expect(page.locator('#batchPreview')).toContainText('Prova A');
+  await page.setInputFiles('#batchFile', { name: 'buit.csv', mimeType: 'text/csv', buffer: Buffer.alloc(0) });
+  await expect(page.locator('#batchInfo')).toContainText('Error:');
+  await expect(page.locator('#batchPreview')).not.toContainText('Prova A');
+  await expect(page.locator('#contentCol option')).toHaveCount(0);
+  await page.locator('#generateBatch').click();
+  await expect(page.locator('#batchStatus')).toContainText('Primero abre un CSV o XLSX.');
+});

@@ -1377,5 +1377,22 @@ async function genBatch(){try{if(logoImg)$('ecc').value='H';let items=batchItems
 
 // Standalone self-check
 if (location.protocol === 'file:') { console.info('QR Local v2.6.2: ejecutándose directamente desde archivo local.'); if($('downloadHint'))$('downloadHint').textContent='Ya estás usando QR Local desde una copia local. Este botón guarda otra copia autónoma.'; }
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));if(b.dataset.tab==='stats')setTimeout(renderStats,0);});$('downloadApp').onclick=downloadApp;$('qrType').onchange=setFields;$('fg').oninput=contrast;$('bg').oninput=contrast;$('generate').onclick=generatePreview;$('savePng').onclick=savePNG;$('saveSvg').onclick=saveSVG;$('logo').onchange=e=>{let f=e.target.files[0];if(!f){logoData=logoImg=null;return;}let r=new FileReader();r.onload=()=>{logoData=r.result;logoImg=new Image();logoImg.onload=()=>{ $('ecc').value='H';generatePreview();};logoImg.src=logoData;};r.readAsDataURL(f);};$('batchFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{$('batchInfo').textContent='Leyendo '+f.name+'…';let t;if(f.name.toLowerCase().endsWith('.xlsx'))t=await parseXLSX(await f.arrayBuffer());else t=parseCSV(await f.text());setBatchTable(t,f.name);}catch(err){$('batchInfo').textContent='Error: '+(err.message||err);$('batchInfo').className='status warn';}};['contentCol','nameCol','prefix','seqStart','seqDigits','useSeq'].forEach(id=>$(id).addEventListener('change',refreshBatch));$('refreshBatch').onclick=refreshBatch;$('generateBatch').onclick=genBatch;$('resetStats').onclick=resetStats;$('exportStats').onclick=exportStatsCSV;$('statsPeriod').onchange=renderStats;window.addEventListener('resize',()=>{if($('stats')&&$('stats').classList.contains('active'))renderStats();});setFields();contrast();registerOpen();renderStats();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));if(b.dataset.tab==='stats')setTimeout(renderStats,0);});$('downloadApp').onclick=downloadApp;$('qrType').onchange=setFields;$('fg').oninput=contrast;$('bg').oninput=contrast;$('generate').onclick=generatePreview;$('savePng').onclick=savePNG;$('saveSvg').onclick=saveSVG;$('logo').onchange=e=>{let f=e.target.files[0];if(!f){logoData=logoImg=null;return;}let r=new FileReader();r.onload=()=>{logoData=r.result;logoImg=new Image();logoImg.onload=()=>{ $('ecc').value='H';generatePreview();};logoImg.src=logoData;};r.readAsDataURL(f);};
+$('batchFile').onchange=async e=>{
+  let f=e.target.files[0];
+  batchHeaders=[];batchRows=[];
+  $('contentCol').replaceChildren();$('nameCol').replaceChildren();
+  $('batchPreview').textContent='';$('batchStatus').textContent='';$('bar').style.width='0%';
+  $('batchInfo').className='status';
+  $('batchInfo').textContent=f?'Leyendo '+f.name+'…':'Ningún archivo seleccionado.';
+  if(!f)return;
+  try{
+    let t=f.name.toLowerCase().endsWith('.xlsx')?await parseXLSX(await f.arrayBuffer()):parseCSV(await f.text());
+    if(e.target.files[0]===f)setBatchTable(t,f.name);
+  }catch(err){
+    if(e.target.files[0]!==f)return;
+    $('batchInfo').textContent='Error: '+(err.message||err);$('batchInfo').className='status warn';
+  }
+};
+['contentCol','nameCol','prefix','seqStart','seqDigits','useSeq'].forEach(id=>$(id).addEventListener('change',refreshBatch));$('refreshBatch').onclick=refreshBatch;$('generateBatch').onclick=genBatch;$('resetStats').onclick=resetStats;$('exportStats').onclick=exportStatsCSV;$('statsPeriod').onchange=renderStats;window.addEventListener('resize',()=>{if($('stats')&&$('stats').classList.contains('active'))renderStats();});setFields();contrast();registerOpen();renderStats();
 </script></body></html>
