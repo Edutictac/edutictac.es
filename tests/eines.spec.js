@@ -71,4 +71,21 @@ test.describe('QR Local', () => {
       await expect(page.locator('#batchPreview')).toContainText(`←  ${value}`);
     }
   });
+
+  for (const [name, ref, rows] of [['una cel·la fora dels límits d’Excel', 'ZZZZZZ1', 1], ['moltes files fins a l’última columna', 'XFD', 3000]]) {
+    test(`un XLSX amb ${name} no bloqueja la pàgina`, async ({ page }) => {
+      await isolate(page);
+      await page.goto('/eines/qr-local/index.html');
+      const xlsx = await page.evaluate(async ([cell, count]) => {
+        const zip = new window.JSZip();
+        const row = i => `<row><c r="A${i}"><v>1</v></c><c r="${count > 1 ? cell + i : cell}"><v>1</v></c></row>`;
+        zip.file('xl/worksheets/sheet1.xml', `<worksheet><sheetData>${Array.from({ length: count }, (_, i) => row(i + 1)).join('')}</sheetData></worksheet>`);
+        return zip.generateAsync({ type: 'base64', compression: 'DEFLATE' });
+      }, [ref, rows]);
+      expect(xlsx.length).toBeLessThan(30000);
+      await page.locator('[data-tab="batch"]').click();
+      await page.setInputFiles('#batchFile', { name: 'lot.xlsx', mimeType: 'application/zip', buffer: Buffer.from(xlsx, 'base64') });
+      await expect(page.locator('#batchInfo')).toHaveText(/^Error: /, { timeout: 5000 });
+    });
+  }
 });
