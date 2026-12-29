@@ -149,3 +149,23 @@ for (const lang of ['va', 'es']) {
     await expect(page.locator('#status')).toContainText(lang === 'va' ? 'Llista esborrada' : 'Lista borrada');
   });
 }
+
+test('QR Local manté el nom del ZIP si es carrega un altre lot mentrestant', async ({ page }) => {
+  await isolate(page);
+  await openBatch(page, 'primer.csv', 'Nom\nProva A');
+  await expect(page.locator('#batchPreview')).toContainText('Prova A');
+  await page.evaluate(() => {
+    const generate = JSZip.prototype.generateAsync;
+    JSZip.prototype.generateAsync = async function (...args) {
+      await new Promise(resolve => { window.resumeZip = resolve; });
+      return generate.apply(this, args);
+    };
+  });
+  await page.locator('#generateBatch').click();
+  await page.waitForFunction(() => !!window.resumeZip);
+  await page.setInputFiles('#batchFile', { name: 'segon.csv', mimeType: 'text/csv', buffer: Buffer.from('Nom\nProva B') });
+  await expect(page.locator('#batchPreview')).toContainText('Prova B');
+  const download = page.waitForEvent('download');
+  await page.evaluate(() => window.resumeZip());
+  expect((await download).suggestedFilename()).toBe('primer_QR.zip');
+});
