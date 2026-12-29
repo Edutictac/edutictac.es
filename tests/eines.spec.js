@@ -72,7 +72,11 @@ test.describe('QR Local', () => {
     }
   });
 
-  for (const [name, ref, rows] of [['una cel·la fora dels límits d’Excel', 'ZZZZZZ1', 1], ['moltes files fins a l’última columna', 'XFD', 3000]]) {
+  for (const [name, ref, rows] of [
+    ['una cel·la fora dels límits d’Excel', 'ZZZZZZ1', 1],
+    ['moltes files fins a l’última columna', 'XFD', 3000],
+    ['40.000 files amb dades en A i XFD', 'XFD', 40000],
+  ]) {
     test(`un XLSX amb ${name} no bloqueja la pàgina`, async ({ page }) => {
       await isolate(page);
       await page.goto('/eines/qr-local/index.html');
@@ -82,10 +86,13 @@ test.describe('QR Local', () => {
         zip.file('xl/worksheets/sheet1.xml', `<worksheet><sheetData>${Array.from({ length: count }, (_, i) => row(i + 1)).join('')}</sheetData></worksheet>`);
         return zip.generateAsync({ type: 'base64', compression: 'DEFLATE' });
       }, [ref, rows]);
-      expect(xlsx.length).toBeLessThan(30000);
+      expect(xlsx.length).toBeLessThan(rows === 40000 ? 300000 : 30000);
       await page.locator('[data-tab="batch"]').click();
+      const start = Date.now();
       await page.setInputFiles('#batchFile', { name: 'lot.xlsx', mimeType: 'application/zip', buffer: Buffer.from(xlsx, 'base64') });
-      await expect(page.locator('#batchInfo')).toHaveText(/^Error: /, { timeout: 5000 });
+      const error = ref === 'XFD' ? /^Error: La tabla es demasiado grande/ : /^Error: El Excel contiene una celda fuera/;
+      await expect(page.locator('#batchInfo')).toHaveText(error, { timeout: 5000 });
+      expect(Date.now() - start).toBeLessThan(5000);
     });
   }
 });
