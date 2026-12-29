@@ -124,3 +124,28 @@ test('QR Local conserva tots els QR si un nom coincidix amb un sufix automàtic'
   expect(names).toHaveLength(3);
   expect(new Set(names).size).toBe(3);
 });
+
+for (const lang of ['va', 'es']) {
+  test(`PDF (${lang}): esborrar durant la lectura impedix que tornen els noms`, async ({ page }) => {
+    await isolate(page);
+    await page.goto(`/eines/pdf-a-llista-alumnat/index.html?lang=${lang}`);
+    await expect(page.locator('html')).toHaveAttribute('data-lang-code', lang);
+    // Retardem el resultat del lector fins que s'haja esborrat la llista.
+    await page.evaluate(() => {
+      window.pdfjsLib = { GlobalWorkerOptions: {}, getDocument: () => ({
+        promise: new Promise(resolve => {
+          window.finishReading = () => resolve({
+            numPages: 1, getPage: async () => ({ getTextContent: async () => ({ items: [{ str: 'Prova Fictícia' }] }) }),
+          });
+        }),
+      }) };
+    });
+    await page.setInputFiles('#pdfFile', { name: 'llista.pdf', mimeType: 'application/pdf', buffer: Buffer.from('PDF') });
+    await page.waitForFunction(() => !!window.finishReading);
+    await page.locator('#clearBtn').click();
+    await page.evaluate(() => window.finishReading());
+    await expect(page.locator('#loadBtn')).toBeEnabled();
+    await expect(page.locator('#names')).toHaveValue('');
+    await expect(page.locator('#status')).toContainText(lang === 'va' ? 'Llista esborrada' : 'Lista borrada');
+  });
+}

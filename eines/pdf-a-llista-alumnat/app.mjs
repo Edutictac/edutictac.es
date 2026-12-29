@@ -127,12 +127,15 @@ function start() {
     $("loadBtn").disabled = true;
     try {
       const text = await extractPdf(file);
+      if ($("pdfFile").files[0] !== file) return; // La llista s’ha esborrat o s’ha triat un altre PDF.
       const names = parseNamesFromPdfText(text);
       $("names").value = names.join("\n");
       setStatus(!text.trim() ? messages.noText : names.length ? messages.found(names.length) : messages.noNames, !text.trim());
     } catch (error) {
-      setStatus(messages.error, true);
-    } finally { $("loadBtn").disabled = false; }
+      if ($("pdfFile").files[0] === file) setStatus(messages.error, true);
+    } finally {
+      if ($("pdfFile").files[0] === file) $("loadBtn").disabled = false;
+    }
   });
   $("loadBtn").addEventListener("click", () => $("pdfFile").click());
   $("copyBtn").addEventListener("click", async () => {
@@ -154,7 +157,7 @@ function start() {
     setStatus(messages.downloaded(names.length));
   });
   $("clearBtn").addEventListener("click", () => {
-    $("names").value = ""; $("pdfFile").value = ""; setStatus(messages.cleared);
+    $("names").value = ""; $("pdfFile").value = ""; $("loadBtn").disabled = false; setStatus(messages.cleared);
   });
 }
 
