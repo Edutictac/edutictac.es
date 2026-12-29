@@ -1,0 +1,3 @@
+url,nombre
+https://exemple.cat/a,Primer QR
+=HYPERLINK("http://mal.example"),Segon QR
