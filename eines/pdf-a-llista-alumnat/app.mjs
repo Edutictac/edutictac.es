@@ -86,7 +86,10 @@ async function extractPdf(file) {
   if (!window.pdfjsLib) throw new Error("pdf.js missing");
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.js", import.meta.url).href;
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const task = window.pdfjsLib.getDocument({ data: bytes });
+  // isEvalSupported: false desactiva la compilació de glifs amb new Function,
+  // via de CVE-2024-4367 (execució de JavaScript en obrir un PDF preparat). Esta
+  // eina només extrau text i no dibuixa pàgines, però ho deixem com a defensa.
+  const task = window.pdfjsLib.getDocument({ data: bytes, isEvalSupported: false });
   const pdf = await task.promise;
   const lines = [];
   for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
