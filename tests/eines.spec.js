@@ -89,3 +89,15 @@ test.describe('QR Local', () => {
     });
   }
 });
+
+test('QR Local numera moltes capçaleres iguals sense bloquejar la pestanya', async ({ page }) => {
+  await isolate(page);
+  await page.goto('/eines/qr-local/index.html');
+  const result = await page.evaluate(() => {
+    const start = performance.now();
+    const table = tableFromRows([Array(10000).fill('Nom'), ['A']]);
+    return { last: table.headers.at(-1), ms: performance.now() - start };
+  });
+  expect(result.last).toBe('Nom (10000)');
+  expect(result.ms).toBeLessThan(5000);
+});
