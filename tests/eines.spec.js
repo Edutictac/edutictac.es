@@ -60,4 +60,15 @@ test.describe('QR Local', () => {
     expect(csv).toContain(',+34 600 000 000\r\n');
     expect(csv).toContain(',https://exemple.test/?a=1');
   });
+
+  test('les columnes amb el mateix nom no es mesclen', async ({ page }) => {
+    await isolate(page);
+    await openBatch(page, 'lot.csv', 'Nom,Nom,__proto__,Nom (2)\nAlumna A,Alumna B,Alumna C,Alumna D\n');
+    const options = page.locator('#contentCol option');
+    await expect(options).toHaveText(['Nom', 'Nom (2)', '__proto__', 'Nom (2) (2)']);
+    for (const [index, value] of ['Alumna A', 'Alumna B', 'Alumna C', 'Alumna D'].entries()) {
+      await page.locator('#contentCol').selectOption({ index });
+      await expect(page.locator('#batchPreview')).toContainText(`←  ${value}`);
+    }
+  });
 });

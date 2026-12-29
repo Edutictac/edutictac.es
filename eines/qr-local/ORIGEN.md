@@ -7,3 +7,4 @@ Llicència MIT; vegeu LICENSE i THIRD_PARTY_NOTICES.md. Adaptació EduTicTac: en
 Correccions pròpies que cal conservar si s'actualitza la versió (proves en `tests/eines.spec.js`):
 
 - `csvEscape`: neutralitza les fórmules de full de càlcul en `manifest.csv`.
+- `tableFromRows`: numera les columnes amb el mateix nom perquè cada una conserve les seues dades.
