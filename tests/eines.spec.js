@@ -132,29 +132,49 @@ test('QR Local conserva tots els QR si un nom coincidix amb un sufix automàtic'
   expect(new Set(names).size).toBe(3);
 });
 
+async function startPendingPdf(page, lang) {
+  await isolate(page);
+  await page.goto(`/eines/pdf-a-llista-alumnat/index.html?lang=${lang}`);
+  await expect(page.locator('html')).toHaveAttribute('data-lang-code', lang);
+  // Retardem el resultat per a poder canviar la selecció durant la lectura.
+  await page.evaluate(() => {
+    window.pdfjsLib = { GlobalWorkerOptions: {}, getDocument: () => ({
+      promise: new Promise(resolve => {
+        window.finishReading = () => resolve({
+          numPages: 1, getPage: async () => ({ getTextContent: async () => ({ items: [{ str: 'Prova Fictícia' }] }) }),
+        });
+      }),
+    }) };
+  });
+  await page.setInputFiles('#pdfFile', { name: 'llista.pdf', mimeType: 'application/pdf', buffer: Buffer.from('PDF') });
+  await page.waitForFunction(() => !!window.finishReading);
+  await expect(page.locator('#loadBtn')).toBeDisabled();
+}
+
 for (const lang of ['va', 'es']) {
   test(`PDF (${lang}): esborrar durant la lectura impedix que tornen els noms`, async ({ page }) => {
-    await isolate(page);
-    await page.goto(`/eines/pdf-a-llista-alumnat/index.html?lang=${lang}`);
-    await expect(page.locator('html')).toHaveAttribute('data-lang-code', lang);
-    // Retardem el resultat del lector fins que s'haja esborrat la llista.
-    await page.evaluate(() => {
-      window.pdfjsLib = { GlobalWorkerOptions: {}, getDocument: () => ({
-        promise: new Promise(resolve => {
-          window.finishReading = () => resolve({
-            numPages: 1, getPage: async () => ({ getTextContent: async () => ({ items: [{ str: 'Prova Fictícia' }] }) }),
-          });
-        }),
-      }) };
-    });
-    await page.setInputFiles('#pdfFile', { name: 'llista.pdf', mimeType: 'application/pdf', buffer: Buffer.from('PDF') });
-    await page.waitForFunction(() => !!window.finishReading);
+    await startPendingPdf(page, lang);
     await page.locator('#clearBtn').click();
     await page.evaluate(() => window.finishReading());
     await expect(page.locator('#loadBtn')).toBeEnabled();
     await expect(page.locator('#names')).toHaveValue('');
     await expect(page.locator('#status')).toContainText(lang === 'va' ? 'Llista esborrada' : 'Lista borrada');
   });
+
+  for (const [label, selection, status] of [
+    ['un fitxer que no és PDF', { name: 'prova.txt', mimeType: 'text/plain', buffer: Buffer.from('text') },
+      lang === 'va' ? "No s'ha pogut llegir" : 'No se pudo leer'],
+    ['una selecció buida', [], 'Selecciona un PDF'],
+  ]) {
+    test(`PDF (${lang}): ${label} durant la lectura reactiva el botó`, async ({ page }) => {
+      await startPendingPdf(page, lang);
+      await page.setInputFiles('#pdfFile', selection);
+      await page.evaluate(() => window.finishReading());
+      await expect(page.locator('#loadBtn')).toBeEnabled();
+      await expect(page.locator('#names')).toHaveValue('');
+      await expect(page.locator('#status')).toContainText(status);
+    });
+  }
 }
 
 test('QR Local manté el nom del ZIP si es carrega un altre lot mentrestant', async ({ page }) => {

@@ -119,13 +119,13 @@ function start() {
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang-code"] });
   $("pdfFile").addEventListener("change", async () => {
     const file = $("pdfFile").files?.[0];
-    if (!file) { setStatus(messages.noPdf); return; }
-    if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) {
-      setStatus(messages.error, true); return;
-    }
-    setStatus(messages.reading);
-    $("loadBtn").disabled = true;
     try {
+      if (!file) { setStatus(messages.noPdf); return; }
+      if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) {
+        setStatus(messages.error, true); return;
+      }
+      setStatus(messages.reading);
+      $("loadBtn").disabled = true;
       const text = await extractPdf(file);
       if ($("pdfFile").files[0] !== file) return; // La llista s’ha esborrat o s’ha triat un altre PDF.
       const names = parseNamesFromPdfText(text);
