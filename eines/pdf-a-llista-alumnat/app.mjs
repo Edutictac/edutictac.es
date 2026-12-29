@@ -121,6 +121,7 @@ function start() {
     const file = $("pdfFile").files?.[0];
     try {
       if (!file) { setStatus(messages.noPdf); return; }
+      $("names").value = "";
       if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) {
         setStatus(messages.error, true); return;
       }

@@ -175,6 +175,27 @@ for (const lang of ['va', 'es']) {
       await expect(page.locator('#status')).toContainText(status);
     });
   }
+
+  test(`PDF (${lang}): un PDF trencat no permet exportar la classe anterior`, async ({ page }) => {
+    await isolate(page);
+    await page.setContent('<p>Prova Alfa</p><p>Prova Beta</p>');
+    const buffer = await page.pdf();
+    await page.goto(`/eines/pdf-a-llista-alumnat/index.html?lang=${lang}`);
+    await expect(page.locator('html')).toHaveAttribute('data-lang-code', lang);
+    const file = page.locator('#pdfFile');
+    await file.setInputFiles({ name: '1A.pdf', mimeType: 'application/pdf', buffer });
+    await expect(page.locator('#names')).toHaveValue('Prova Alfa\nProva Beta');
+
+    await file.setInputFiles({ name: '1B.pdf', mimeType: 'application/pdf', buffer: Buffer.from('PDF') });
+    const status = page.locator('#status');
+    await expect(status).toContainText(lang === 'va' ? "No s'ha pogut llegir" : 'No se pudo leer');
+    const downloads = [];
+    page.on('download', download => downloads.push(download.suggestedFilename()));
+    await page.locator('#csvBtn').click();
+    expect.soft(await status.textContent()).toContain(lang === 'va' ? "No s'han detectat noms" : 'No se han detectado nombres');
+    expect.soft(await page.locator('#names').inputValue()).toBe('');
+    expect(downloads).toEqual([]);
+  });
 }
 
 test('QR Local manté el nom del ZIP si es carrega un altre lot mentrestant', async ({ page }) => {
