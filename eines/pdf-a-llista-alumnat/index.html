@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ca">
+<html lang="ca" class="account-fallback">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://commons.edutictac.es; style-src 'self' 'unsafe-inline' https://commons.edutictac.es; img-src 'self' data:; font-src 'self'; connect-src 'self' https://commons.edutictac.es; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f5f9">
   <title data-i18n="pdfRoster.docTitle">PDF a llista d'alumnat · EduTicTac</title>
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../../styles/edutictac-footer.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="../../scripts/theme-preference.js"></script>
-  <script src="https://commons.edutictac.es/assets/account-widget.js" defer onerror="document.documentElement.classList.add('account-fallback')"></script>
+  <!-- Sense el xip de Commons: esta pàgina mostra noms d'alumnat i només ha d'executar codi del portal. -->
   <script>
     (() => {
       try {
@@ -56,7 +56,6 @@
         </div>
         <button type="button" class="fallback-theme" data-theme-cycle data-i18n-aria-label="fallback.theme" aria-label="Tema">◐</button>
       </div>
-      <edutictac-account class="site-account" data-base="https://commons.edutictac.es"></edutictac-account>
       <img src="../../logo.png" alt="EduTicTac" class="max-w-xs w-full h-auto">
       <p class="text-blue-600 font-display font-semibold uppercase tracking-wide text-xs" data-i18n="pdfRoster.eyebrow">Eina per al professorat</p>
       <h1 class="font-display text-3xl font-bold text-blue-600 tracking-tight" data-i18n="pdfRoster.h1">PDF a llista d'alumnat</h1>

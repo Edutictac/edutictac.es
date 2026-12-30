@@ -116,16 +116,16 @@ test.describe('QR Local', () => {
     await page.goto('/eines/qr-local/index.html');
     const out = await page.evaluate(() => [
       csvEscape('=1+1'),
-      csvEscape('+1'),
-      csvEscape('-2'),
+      csvEscape('+1+1'),
+      csvEscape('-2+3'),
       csvEscape('@SUM(A1)'),
       csvEscape('https://exemple.cat'),
       // Amb cometa i coma: s'ha d'anteposar l'apòstrof dins de l'embolcall CSV.
       csvEscape('=HYPERLINK("http://mal",1)'),
     ]);
     expect(out[0]).toBe("'=1+1");
-    expect(out[1]).toBe("'+1");
-    expect(out[2]).toBe("'-2");
+    expect(out[1]).toBe("'+1+1");
+    expect(out[2]).toBe("'-2+3");
     expect(out[3]).toBe("'@SUM(A1)");
     expect(out[4]).toBe('https://exemple.cat');
     expect(out[5]).toBe('"\'=HYPERLINK(""http://mal"",1)"');
@@ -139,4 +139,17 @@ test.describe('QR Local', () => {
     expect(external).toEqual([]);
     expect(await page.evaluate(() => window.__csp)).toEqual([]);
   });
+});
+
+test('la pàgina amb noms d\'alumnat no carrega codi de fora i manté idioma i tema', async ({ page }) => {
+  const outside = [];
+  page.on('request', (request) => {
+    if (/^https?:/.test(request.url()) && !request.url().startsWith('http://127.0.0.1:')) outside.push(request.url());
+  });
+  await page.goto('/eines/pdf-a-llista-alumnat/index.html?lang=ca');
+  await page.locator('[data-lang="es"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-lang-code', 'es');
+  await expect(page.locator('[data-theme-cycle]')).toBeVisible();
+  await expect(page.locator('.fallback-home')).toBeVisible();
+  expect(outside).toEqual([]);
 });

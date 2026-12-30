@@ -7,6 +7,8 @@ const COMMONS = 'https://commons.edutictac.es';
 const ASSETS = process.env.COMMONS_ASSETS || path.join(__dirname, '../../edutictac-commons/services/portal/public/assets');
 const HAS_WIDGET = fs.existsSync(path.join(ASSETS, 'account-widget.js'));
 const PAGES = ['index', 'commons', 'privacitat', 'galetes', 'termes', 'instala-commons', 'edutictac-link', 'eines/correu-classic/index', 'eines/pdf-a-llista-alumnat/index', 'eines/breu/index', 'spike'];
+// La pàgina amb noms d'alumnat no carrega el xip (vegeu tests/eines-seguretat.spec.js).
+const WIDGET_PAGES = PAGES.filter((name) => name !== 'eines/pdf-a-llista-alumnat/index');
 const WITH_I18N = PAGES;
 
 const anonymous = { authenticated: false, kind: 'anonymous', role: null, display_name: null, public_code: null, login_available: true,
@@ -45,7 +47,7 @@ test.describe('amb Commons', () => {
     if (!HAS_WIDGET) throw new Error(`No trobe account-widget.js en ${ASSETS}. Apunta COMMONS_ASSETS a un checkout de Commons amb el xip.`);
   });
 
-  for (const name of PAGES) {
+  for (const name of WIDGET_PAGES) {
     test(`${name}: xip visible, sense <link> bloquejant ni dades fictícies`, async ({ page }) => {
       await commons(page);
       await page.goto(`/${name}.html`);
