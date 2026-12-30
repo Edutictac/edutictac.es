@@ -12,3 +12,4 @@ Correccions pròpies que cal conservar si s'actualitza la versió (proves en `te
 - Si es canvia de fitxer, es descarta el lot anterior encara que falle la importació.
 - `batchItems` comprova també els noms generats amb sufix perquè cap fitxer en substituïsca un altre dins del ZIP.
 - `genBatch` manté el nom original del ZIP encara que es trie un altre fitxer durant la compressió.
+- `<meta http-equiv="Content-Security-Policy">` amb `connect-src 'none'`: l'eina no pot enviar cap dada a la xarxa (prova en `tests/eines-seguretat.spec.js`).
