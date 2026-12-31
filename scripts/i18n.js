@@ -780,6 +780,81 @@
       es: `<strong class="text-slate-900">No incluyas datos del alumnado:</strong> ni nombres, ni calificaciones, ni diagnósticos, ni fotos, ni trabajos identificables, tampoco en los documentos que subas.`
     },
     'privacy.apps.educrea.license': { ca: `Programari lliure (AGPL-3.0) · codi a`, es: `Software libre (AGPL-3.0) · código en` },
+    'privacy.apps.commons.name': { ca: `EduTicTac Commons`, es: `EduTicTac Commons` },
+    'privacy.apps.commons.p1': {
+      ca: `Espai de classe: el professorat crea grups, proposa activitats i comparteix fitxers. L'alumnat no crea cap compte: entra amb un codi de tres caràcters i un PIN que li dona el docent.`,
+      es: `Espacio de clase: el profesorado crea grupos, propone actividades y comparte ficheros. El alumnado no crea ninguna cuenta: entra con un código de tres caracteres y un PIN que le da el docente.`
+    },
+    'privacy.apps.commons.students': {
+      ca: `<strong class="text-slate-900">Dades de l'alumnat:</strong> el codi, el PIN protegit de manera que ningú el pot llegir, la icona triada, les puntuacions i les activitats fetes i, si el docent ho activa, els fitxers que lliura. No demanem ni el nom ni el correu. Només el docent sap a qui ha donat cada codi.`,
+      va: `<strong class="text-slate-900">Dades de l'alumnat:</strong> el codi, el PIN protegit de manera que ningú el pot llegir, la icona triada, les puntuacions i les activitats fetes i, si el docent ho activa, els fitxers que entrega. No demanem ni el nom ni el correu. Només el docent sap a qui ha donat cada codi.`,
+      es: `<strong class="text-slate-900">Datos del alumnado:</strong> el código, el PIN protegido de manera que nadie lo puede leer, el icono elegido, las puntuaciones y las actividades hechas y, si el docente lo activa, los ficheros que entrega. No pedimos ni el nombre ni el correo. Solo el docente sabe a quién ha dado cada código.`
+    },
+    'privacy.apps.commons.teachers': {
+      ca: `<strong class="text-slate-900">Dades del professorat:</strong> un identificador del compte sense nom ni correu, els grups, les activitats, els fitxers compartits i les imatges i els sons que desa al Rebost.`,
+      va: `<strong class="text-slate-900">Dades del professorat:</strong> un identificador del compte sense nom ni correu, els grups, les activitats, els fitxers compartits i les imatges i els sons que guarda en el Rebost.`,
+      es: `<strong class="text-slate-900">Datos del profesorado:</strong> un identificador de la cuenta sin nombre ni correo, los grupos, las actividades, los ficheros compartidos y las imágenes y los sonidos que guarda en el Rebost.`
+    },
+    'privacy.apps.commons.retention': {
+      ca: `<strong class="text-slate-900">Quant de temps:</strong> les dades del grup es conserven fins que el docent l'esborra. En esborrar-lo, també s'eliminen els codis, les puntuacions i els fitxers.`,
+      es: `<strong class="text-slate-900">Cuánto tiempo:</strong> los datos del grupo se conservan hasta que el docente lo borra. Al borrarlo, también se eliminan los códigos, las puntuaciones y los ficheros.`
+    },
+    'privacy.apps.commons.care': {
+      ca: `<strong class="text-slate-900">Per al professorat:</strong> no escriguis noms ni altres dades personals de l'alumnat a l'etiqueta del grup, als títols ni als noms dels fitxers.`,
+      va: `<strong class="text-slate-900">Per al professorat:</strong> no escrigues noms ni altres dades personals de l'alumnat en l'etiqueta del grup, en els títols ni en els noms dels fitxers.`,
+      es: `<strong class="text-slate-900">Para el profesorado:</strong> no escribas nombres ni otros datos personales del alumnado en la etiqueta del grupo, en los títulos ni en los nombres de los ficheros.`
+    },
+    'privacy.apps.commons.centres': {
+      ca: `<strong class="text-slate-900">Instal·lacions dels centres:</strong> si un centre instal·la Commons al seu servidor, les dades queden al centre, que n'és el responsable. Aquesta pàgina només parla del servei de commons.edutictac.es.`,
+      va: `<strong class="text-slate-900">Instal·lacions dels centres:</strong> si un centre instal·la Commons en el seu servidor, les dades queden en el centre, que n'és el responsable. Esta pàgina només parla del servici de commons.edutictac.es.`,
+      es: `<strong class="text-slate-900">Instalaciones de los centros:</strong> si un centro instala Commons en su servidor, los datos quedan en el centro, que es el responsable. Esta página solo habla del servicio de commons.edutictac.es.`
+    },
+    'privacy.apps.commons.license': { ca: `Programari lliure · codi a`, es: `Software libre · código en` },
+    'privacy.apps.oyla.name': { ca: `Oyla`, es: `Oyla` },
+    'privacy.apps.oyla.p1': {
+      ca: `Presentacions interactives amb preguntes al públic. Per a participar-hi no cal cap compte.`,
+      es: `Presentaciones interactivas con preguntas al público. Para participar no hace falta ninguna cuenta.`
+    },
+    'privacy.apps.oyla.p2': {
+      ca: `<strong class="text-slate-900">Dades:</strong> les presentacions, les respostes i un identificador aleatori de cada dispositiu, que serveix per a no perdre les respostes si es talla la connexió. En els concursos, també el sobrenom que tria cada participant. Demana a l'alumnat que no hi posi el nom real.`,
+      va: `<strong class="text-slate-900">Dades:</strong> les presentacions, les respostes i un identificador aleatori de cada dispositiu, que servix per a no perdre les respostes si es talla la connexió. En els concursos, també el sobrenom que tria cada participant. Demana a l'alumnat que no hi pose el nom real.`,
+      es: `<strong class="text-slate-900">Datos:</strong> las presentaciones, las respuestas y un identificador aleatorio de cada dispositivo, que sirve para no perder las respuestas si se corta la conexión. En los concursos, también el apodo que elige cada participante. Pide al alumnado que no ponga su nombre real.`
+    },
+    'privacy.apps.oyla.retention': {
+      ca: `<strong class="text-slate-900">Quant de temps:</strong> les presentacions creades sense compte s'esborren, amb les respostes, després de 30 dies sense ús. Les creades amb el compte EduTicTac es conserven fins que les esborres.`,
+      es: `<strong class="text-slate-900">Cuánto tiempo:</strong> las presentaciones creadas sin cuenta se borran, con las respuestas, después de 30 días sin uso. Las creadas con la cuenta EduTicTac se conservan hasta que las borras.`
+    },
+    'privacy.apps.blocs.name': { ca: `Blocs`, es: `Blocs` },
+    'privacy.apps.blocs.p1': {
+      ca: `Programació per blocs. Sense compte, els projectes es queden al teu dispositiu.`,
+      va: `Programació per blocs. Sense compte, els projectes es queden en el teu dispositiu.`,
+      es: `Programación por bloques. Sin cuenta, los proyectos se quedan en tu dispositivo.`
+    },
+    'privacy.apps.blocs.p2': {
+      ca: `<strong class="text-slate-900">Dades:</strong> si inicies sessió i deses un projecte al teu compte, es guarden al servidor el projecte, el títol, la data i les imatges que hi pugis, amb un identificador sense nom ni correu.`,
+      va: `<strong class="text-slate-900">Dades:</strong> si inicies sessió i guardes un projecte en el teu compte, es guarden en el servidor el projecte, el títol, la data i les imatges que hi puges, amb un identificador sense nom ni correu.`,
+      es: `<strong class="text-slate-900">Datos:</strong> si inicias sesión y guardas un proyecto en tu cuenta, se guardan en el servidor el proyecto, el título, la fecha y las imágenes que subas, con un identificador sin nombre ni correo.`
+    },
+    'privacy.apps.blocs.license': { ca: `Programari lliure · codi a`, es: `Software libre · código en` },
+    'privacy.apps.junior.name': { ca: `Blocs Junior`, es: `Blocs Junior` },
+    'privacy.apps.junior.p1': {
+      ca: `Programació per blocs per a Infantil i primer cicle de Primària. No cal cap compte. Els projectes, els dibuixos i les gravacions de veu es queden al navegador del dispositiu; no s'envien al servidor.`,
+      va: `Programació per blocs per a Infantil i primer cicle de Primària. No cal cap compte. Els projectes, els dibuixos i les gravacions de veu es queden en el navegador del dispositiu; no s'envien al servidor.`,
+      es: `Programación por bloques para Infantil y primer ciclo de Primaria. No hace falta ninguna cuenta. Los proyectos, los dibujos y las grabaciones de voz se quedan en el navegador del dispositivo; no se envían al servidor.`
+    },
+    'privacy.apps.junior.license': { ca: `Programari lliure · codi a`, es: `Software libre · código en` },
+    'privacy.apps.books.name': { ca: `Llibres`, es: `Llibres` },
+    'privacy.apps.books.p1': {
+      ca: `Taller per a crear i llegir llibres digitals. No cal cap compte: els llibres es guarden al navegador del dispositiu.`,
+      va: `Taller per a crear i llegir llibres digitals. No cal cap compte: els llibres es guarden en el navegador del dispositiu.`,
+      es: `Taller para crear y leer libros digitales. No hace falta ninguna cuenta: los libros se guardan en el navegador del dispositivo.`
+    },
+    'privacy.apps.books.p2': {
+      ca: `<strong class="text-slate-900">Dades:</strong> només si tries publicar un llibre, se n'envia una còpia al servidor de la comunitat. Abans de publicar-lo, comprova que no hi hagi noms, fotos ni altres dades de l'alumnat.`,
+      va: `<strong class="text-slate-900">Dades:</strong> només si tries publicar un llibre, se n'envia una còpia al servidor de la comunitat. Abans de publicar-lo, comprova que no hi haja noms, fotos ni altres dades de l'alumnat.`,
+      es: `<strong class="text-slate-900">Datos:</strong> solo si eliges publicar un libro, se envía una copia al servidor de la comunidad. Antes de publicarlo, comprueba que no haya nombres, fotos ni otros datos del alumnado.`
+    },
+    'privacy.apps.books.license': { ca: `Programari lliure · codi a`, es: `Software libre · código en` },
     'privacy.apps.eduhoot.name': { ca: `EduHoot`, es: `EduHoot` },
     'privacy.apps.eduhoot.p1': {
       ca: `Joc de preguntes tipus concurs. L'alumnat que juga no necessita cap compte: només tria un pseudònim per a aquesta partida, que desapareix en acabar.`,
@@ -834,14 +909,20 @@
       va: `<strong class="text-slate-900">Quant de temps.</strong> Mentre el compte estiga actiu. Si demanes esborrar-lo, s'eliminen el compte i el contingut associat en un termini màxim de 30 dies.`,
       es: `<strong class="text-slate-900">Cuánto tiempo.</strong> Mientras la cuenta esté activa. Si pides borrarla, se eliminan la cuenta y el contenido asociado en un plazo máximo de 30 días.`
     },
+    'privacy.rights.logs': {
+      ca: `<strong class="text-slate-900">Registres del servidor.</strong> Com qualsevol web, el servidor apunta l'adreça IP, la data i la pàgina demanada, per a resoldre errors i detectar atacs. Els de la web s'esborren al cap d'uns 14 dies; els interns d'algunes aplicacions, quan s'actualitza l'aplicació.`,
+      va: `<strong class="text-slate-900">Registres del servidor.</strong> Com qualsevol web, el servidor apunta l'adreça IP, la data i la pàgina demanada, per a resoldre errors i detectar atacs. Els de la web s'esborren al cap d'uns 14 dies; els interns d'algunes aplicacions, quan s'actualitza l'aplicació.`,
+      es: `<strong class="text-slate-900">Registros del servidor.</strong> Como cualquier web, el servidor anota la dirección IP, la fecha y la página pedida, para resolver errores y detectar ataques. Los de la web se borran al cabo de unos 14 días; los internos de algunas aplicaciones, cuando se actualiza la aplicación.`
+    },
     'privacy.rights.p1': {
       ca: `<strong class="text-slate-900">Què pots fer.</strong> Pots demanar l'accés, la rectificació, l'esborrament o la portabilitat de les teves dades, o oposar-te al tractament, escrivint a <a class="text-blue-600 hover:underline" href="mailto:info@sasogu.es">info@sasogu.es</a>. Si no estàs d'acord amb la resposta, pots reclamar davant l'<a class="text-blue-600 hover:underline" href="https://www.aepd.es" target="_blank" rel="noopener">Agència Espanyola de Protecció de Dades</a>.`,
       va: `<strong class="text-slate-900">Què pots fer.</strong> Pots demanar l'accés, la rectificació, l'esborrament o la portabilitat de les teues dades, o oposar-te al tractament, escrivint a <a class="text-blue-600 hover:underline" href="mailto:info@sasogu.es">info@sasogu.es</a>. Si no estàs d'acord amb la resposta, pots reclamar davant de l'<a class="text-blue-600 hover:underline" href="https://www.aepd.es" target="_blank" rel="noopener">Agència Espanyola de Protecció de Dades</a>.`,
       es: `<strong class="text-slate-900">Qué puedes hacer.</strong> Puedes pedir el acceso, la rectificación, la supresión o la portabilidad de tus datos, u oponerte al tratamiento, escribiendo a <a class="text-blue-600 hover:underline" href="mailto:info@sasogu.es">info@sasogu.es</a>. Si no estás de acuerdo con la respuesta, puedes reclamar ante la <a class="text-blue-600 hover:underline" href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.`
     },
     'privacy.rights.minors': {
-      ca: `<strong class="text-slate-900">Menors.</strong> Els comptes són per a professorat i persones majors d'edat. L'alumnat pot usar les aplicacions sense compte.`,
-      es: `<strong class="text-slate-900">Menores.</strong> Las cuentas son para profesorado y personas mayores de edad. El alumnado puede usar las aplicaciones sin cuenta.`
+      ca: `<strong class="text-slate-900">Menors.</strong> Els comptes són per a professorat i persones majors d'edat. L'alumnat pot usar les aplicacions sense compte; a Commons entra amb un codi i un PIN, sense donar el nom ni el correu.`,
+      va: `<strong class="text-slate-900">Menors.</strong> Els comptes són per a professorat i persones majors d'edat. L'alumnat pot usar les aplicacions sense compte; en Commons entra amb un codi i un PIN, sense donar el nom ni el correu.`,
+      es: `<strong class="text-slate-900">Menores.</strong> Las cuentas son para profesorado y personas mayores de edad. El alumnado puede usar las aplicaciones sin cuenta; en Commons entra con un código y un PIN, sin dar el nombre ni el correo.`
     },
     'privacy.rights.p2': {
       ca: `La documentació completa del projecte —incloent-hi la metodologia de revisió de privacitat servei a servei— és pública al repositori <a class="text-blue-600 hover:underline" href="https://git.edutictac.es/Edutictac/edutictac-commons" target="_blank" rel="noopener">edutictac-commons</a>.`,
@@ -909,7 +990,10 @@
     'cookies.theme.purpose': { ca: `Recordar el tema clar, fosc o automàtic.`, va: `Recordar el tema clar, fosc o automàtic.`, es: `Recordar el tema claro, oscuro o automático.` },
     'cookies.theme.duration': { ca: `1 any`, es: `1 año` },
     'cookies.central.purpose': { ca: `Mantenir la sessió i la identitat del compte central.`, es: `Mantener la sesión y la identidad de la cuenta central.` },
-    'cookies.central.duration': { ca: `8 hores (docent) · 180 dies (alumnat i SSO)`, es: `8 horas (docente) · 180 días (alumnado y SSO)` },
+    'cookies.central.duration': {
+      ca: `180 dies (codi de l'alumnat) · 12 hores (professorat) · 8 hores (accés docent antic)`,
+      es: `180 días (código del alumnado) · 12 horas (profesorado) · 8 horas (acceso docente antiguo)`
+    },
     'cookies.kiosk.purpose': { ca: `Mantenir la sessió local del quiosc.`, va: `Mantindre la sessió local del quiosc.`, es: `Mantener la sesión local del quiosco.` },
     'cookies.kiosk.duration': { ca: `4 hores`, es: `4 horas` },
     'cookies.resources.purpose': { ca: `Mantenir la sessió del Banc i completar el login.`, es: `Mantener la sesión del Banco y completar el login.` },
